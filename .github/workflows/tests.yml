@@ -16,12 +16,13 @@ jobs:
   php:
     uses: mortalkiller/filament-package-template/.github/workflows/reusable-tests.yml@e976d3238313d3cb65d6b9714e11c226865d16f1
     with:
+      # Resolve the lowest installable dependencies without bypassing Composer security advisories.
       matrix-json: >-
         {"include":[
-          {"php":"8.3","laravel":"12.*","testbench":"^10.0","filament":"4.12.6","dependencies":"lowest","expected_filament":"4.12.6","compatibility_advisory":"PKSA-cnr1-6g7k-bp3d"},
+          {"php":"8.3","laravel":"12.*","testbench":"^10.0","filament":"^4.12.6","dependencies":"lowest"},
           {"php":"8.4","laravel":"13.*","testbench":"^11.0","filament":"^4.12.6","dependencies":"latest"},
           {"php":"8.5","laravel":"13.*","testbench":"^11.0","filament":"^4.12.6","dependencies":"latest"},
-          {"php":"8.3","laravel":"12.*","testbench":"^10.0","filament":"5.8.1","dependencies":"lowest","expected_filament":"5.8.1","compatibility_advisory":"PKSA-cnr1-6g7k-bp3d"},
+          {"php":"8.3","laravel":"12.*","testbench":"^10.0","filament":"^5.8.1","dependencies":"lowest"},
           {"php":"8.4","laravel":"13.*","testbench":"^11.0","filament":"^5.8.1","dependencies":"latest"},
           {"php":"8.5","laravel":"13.*","testbench":"^11.0","filament":"^5.8.1","dependencies":"latest"}
         ]}
@@ -46,7 +47,7 @@ jobs:
     uses: mortalkiller/filament-package-template/.github/workflows/reusable-browser-tests.yml@e976d3238313d3cb65d6b9714e11c226865d16f1
     with:
       filament-matrix-json: >-
-        {"include":[{"filament":"4.12.6","compatibility_advisory":"PKSA-cnr1-6g7k-bp3d"},{"filament":"^5.8.1"}]}
+        {"include":[{"filament":"^4.12.6"},{"filament":"^5.8.1"}]}
       php-version: '8.4'
 
   skills:
