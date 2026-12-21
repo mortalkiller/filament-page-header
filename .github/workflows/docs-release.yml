@@ -21,7 +21,7 @@ permissions:
 jobs:
   publish:
     if: github.event_name == 'workflow_dispatch' || (github.event.release.draft == false && github.event.release.prerelease == false && vars.DOCS_DEPLOY_ENABLED == 'true')
-    uses: mortalkiller/filament-package-template/.github/workflows/reusable-docs-release.yml@fcaebe5cc0d14b6ae9e64e0a90137e8e1852c2ba
+    uses: mortalkiller/filament-package-template/.github/workflows/reusable-docs-release.yml@86f15f4d4865ef2754a7e0434283ebdefb89e048
     with:
       standard-ref: 830e5953c0a1244b4e7a772b6e728492bdd8ef9f
       artifact-name: filament-page-header-release-docs
